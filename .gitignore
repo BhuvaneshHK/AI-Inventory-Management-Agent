@@ -1,12 +1,53 @@
-venv
-*.csv
-*.db
-# Machine learning model files
-AI/*.pkl
 
 # Python virtual environment
 venv/
+.venv/
 
 # Python cache files
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+
+# Machine learning model files
+AI/*.pkl
+
+# Dataset files
+*.csv
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js dependencies
+node_modules/
+
+# Frontend build output
+dist/
+build/
+
+# Vite
+*.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Java build output
+target/
+*.class
+
+# IDE and editor
+.idea/
+.vscode/
+.cursor/
+
+# macOS
+.DS_Store

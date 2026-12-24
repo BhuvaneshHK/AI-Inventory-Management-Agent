@@ -1,13 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the layout scale correctly on phones. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page title and the store filter; app.js fills in the store options. -->
+  <header>
+    <h1>Inventory dashboard</h1>
+    <label>Store
+      <select id="store"><option value="">All stores</option></select>
+    </label>
+  </header>
+
+  <!-- Status line where app.js shows loading text or error messages. -->
+  <p id="message" role="status"></p>
+
+  <!-- Summary band with three headline figures, filled in by app.js. -->
+  <dl class="summary">
+    <div><dt>Store/product pairs</dt><dd id="stat-total">–</dd></div>
+    <div class="alert"><dt>Flagged for reorder</dt><dd id="stat-flagged">–</dd></div>
+    <div><dt>Units to reorder</dt><dd id="stat-qty">–</dd></div>
+  </dl>
+
+  <!-- Reorder suggestions from the AI service; rows are added by app.js. -->
+  <section>
+    <div class="head">
+      <h2>Reorder suggestions</h2>
+      <label><input type="checkbox" id="flagged-only" checked> Show flagged items only</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Store</th><th>Product</th><th>Category</th>
+            <th class="num">Stock</th><th class="num">Predicted demand</th>
+            <th class="num">Days of cover</th><th class="num">Reorder quantity</th>
+          </tr>
+        </thead>
+        <tbody id="reorder-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Current stock read straight from the database; rows are added by app.js. -->
+  <section>
+    <div class="head"><h2>Current stock</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Store</th><th>Product</th><th>Category</th>
+            <th class="num">Stock</th><th class="num">Units sold</th>
+            <th class="num">Price</th><th class="num">Discount</th>
+          </tr>
+        </thead>
+        <tbody id="inventory-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Loaded last so every element above exists when the script runs. -->
+  <script src="app.js"></script>
+</body>
 </html>
