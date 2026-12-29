@@ -51,12 +51,9 @@ def load_latest_inventory():
     return df
 
 
-def generate_reorder_suggestions():
-    """Predict demand for the current snapshot and return reorder suggestions."""
-    # Demand_Forecasting.py saves a sklearn Pipeline, not a dict.
-    model = joblib.load(MODEL_PATH)
-
-    df = load_latest_inventory()
+def compute_suggestions(df, model):
+    """Turn a stock snapshot into reorder suggestions using any model with a predict() method."""
+    df = df.copy()
 
     # Pass the original columns; the pipeline handles imputation and one-hot encoding.
     X = df[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
@@ -75,6 +72,13 @@ def generate_reorder_suggestions():
         "date", "Store_id", "Product_id", "Category", "Inventory_level",
         "Predicted_Demand", "Days_Of_Cover", "Reorder_Suggested", "Suggested_Reorder_Qty",
     ]]
+
+
+def generate_reorder_suggestions():
+    """Load the saved model and the current snapshot, then return reorder suggestions."""
+    # Demand_Forecasting.py saves a sklearn Pipeline, not a dict.
+    model = joblib.load(MODEL_PATH)
+    return compute_suggestions(load_latest_inventory(), model)
 
 
 if __name__ == "__main__":

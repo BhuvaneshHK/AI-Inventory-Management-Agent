@@ -35,7 +35,7 @@ def forecast():
     if match.empty:
         return jsonify(error="No data for that store/product"), 404
 
-    return jsonify(match.iloc[0].to_dict())
+    return jsonify(match.to_dict(orient="records")[0])
 
 
 if __name__ == "__main__":
